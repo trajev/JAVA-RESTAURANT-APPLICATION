@@ -2,15 +2,11 @@ package RestaurantProject.service;
 
 
 import java.util.List;
-import org.apache.logging.log4j.Logger;
-import org.apache.logging.log4j.LogManager;
 
 import RestaurantProject.model.Restaurant;
 import RestaurantProject.repository.RestaurantRepo;
 
 public class RestaurantService {
-
-  private static final Logger logger = LogManager.getLogger(RestaurantService.class);
 
 
   // get Restaurant
