@@ -1,4 +1,4 @@
-package RestaurantProject.lib;
+package RestaurantProject.util;
 
 public class RestaurantConstants {
 

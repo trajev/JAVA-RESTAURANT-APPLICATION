@@ -16,27 +16,39 @@ RestaurantProject/
 │
 ├── lib/
 │   ├── mysql-connector-java-8.0.xx.jar
-│   └── RestaurantConstants.java
+│   ├── log4j-api-2.x.jar
+│   └── log4j-core-2.x.jar
 │
-├── model/
-│   ├── Restaurant.java
-│   ├── Customer.java
-│   ├── Employee.java
-│   ├── Menu.java
-│   ├── Order.java
-│   ├── PaymentTransaction.java
-│   └── CustomerReview.java
+├── resources/
+│   └── log4j2.xml
 │
-├── repository/
-│   └── RestaurantRepo.java
+├── logs/
+│   └── app.log
 │
-├── service/
-│   └── RestaurantService.java
+├── src/
+│   └── RestaurantProject/
+│       ├── model/
+│       │   ├── Restaurant.java
+│       │   ├── Customer.java
+│       │   ├── Employee.java
+│       │   ├── Menu.java
+│       │   ├── Order.java
+│       │   ├── PaymentTransaction.java
+│       │   └── CustomerReview.java
+│       ├── repository/
+│       │   └── RestaurantRepo.java
+│       ├── service/
+│       │   └── RestaurantService.java
+│       ├── util/
+│       │   └── RestaurantConstants.java
+│       └── Main.java
 │
-├── Main.java
+├── bin/
 ```
 
+
 ---
+
 
 ## 📄 File Descriptions
 
@@ -44,10 +56,19 @@ RestaurantProject/
 - `README.md` – Project documentation and usage guide.
 
 ### lib/
-- `mysql-connector-j-9.4.0.jar` – MySQL JDBC driver for database connectivity.
-- `RestaurantConstants.java` – Stores constants like DB URL, username, password, and JDBC driver class.
+- `mysql-connector-j-9.x.x.jar` – MySQL JDBC driver for database connectivity.
+- `log4j-api-2.x.x.jar` – Log4j 2 API for logging.
+- `log4j-core-2.x.x.jar` – Log4j 2 Core implementation.
 
-### model/
+### resources/
+- `log4j2.xml` – Configuration file for Log4j 2 logging.
+
+### logs/
+- `app.log` - Generated runtime log file.
+
+### src/RestaurantProject/
+
+#### model/
 - `Restaurant.java` – POJO class for restaurant entity.
 - `Customer.java` – POJO representing customer details.
 - `Employee.java` – POJO representing employee data.
@@ -56,14 +77,22 @@ RestaurantProject/
 - `PaymentTransaction.java` – POJO for payment transaction details.
 - `CustomerReview.java` – POJO for customer reviews and ratings.
 
-### repository/
+#### repository/
 - `RestaurantRepo.java` – Contains JDBC code to interact with the restaurant database (CRUD operations).
 
-### service/
+#### service/
 - `RestaurantService.java` – Business logic layer that calls repository functions and provides service-level operations.
 
-### Main.java
+#### util/
+- `RestaurantConstants.java` – Stores constants like DB URL, username, password, and JDBC driver class.
+
+#### Main.java
 - Entry point of the application; contains the `main()` method for running the program and testing service methods.
+
+### bin/ 
+- Compiled class files
+
+```
 
 
 ---
@@ -80,7 +109,7 @@ RestaurantProject/
 ## 🛠️ Setup Instructions
 
 1. **Install MySQL** and create a `restaurant` database.
-2. Add your DB credentials to `RestaurantConstants.java`.
+2. Add your DB credentials to `util/RestaurantConstants.java`.
 3. Place the MySQL JDBC driver `.jar` file in the `lib/` folder.
 4. Run `build.bat` to compile and execute the application.
 
@@ -109,7 +138,7 @@ RestaurantProject/
 - JDBC  
 - MySQL  
 - MySQL Connector/J (JDBC Driver)  
-- `java.util.logging` for logging  
+- Apache Log4j2 for logging
 
 
 ---

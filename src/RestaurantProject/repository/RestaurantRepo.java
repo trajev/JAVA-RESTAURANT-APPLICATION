@@ -3,14 +3,15 @@ package RestaurantProject.repository;
 import java.sql.*;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.logging.Logger;
+import org.apache.logging.log4j.Logger;
+import org.apache.logging.log4j.LogManager;
 
 import RestaurantProject.model.Restaurant;
-import RestaurantProject.lib.RestaurantConstants;
+import RestaurantProject.util.RestaurantConstants;
 
 public class RestaurantRepo {
 
-  private static final Logger logger = Logger.getLogger(RestaurantRepo.class.getName());
+  private static final Logger logger = LogManager.getLogger(RestaurantRepo.class);
 
   private static final String URL = RestaurantConstants.URL;
   private static final String USER = RestaurantConstants.USER;
@@ -27,7 +28,7 @@ public class RestaurantRepo {
       return conn;
 
     } catch (Exception e) {
-      logger.severe("DB Connection Failed: " + e.getMessage());
+      logger.error("DB Connection Failed: {}" , e.getMessage());
       return null;
     }
 
@@ -43,6 +44,8 @@ public class RestaurantRepo {
   }
 
   public static List<Restaurant> getRestaurants() throws SQLException {
+
+    logger.info("getRestaurants() called");
 
     Connection c = null;
     Statement st = null;
@@ -77,7 +80,6 @@ public class RestaurantRepo {
         al.add(robj);
       }
 
-
       return al;
 
     } catch (Exception e) {
@@ -91,6 +93,8 @@ public class RestaurantRepo {
   }
 
   public static Restaurant getRestaurantById( int restaurant_id ) throws SQLException {
+
+    logger.info("getRestaurantById() called");
     Connection con = null;
     PreparedStatement pst = null;
     ResultSet rs = null;
@@ -112,7 +116,7 @@ public class RestaurantRepo {
         return robj;
       }
       else {
-        System.out.println("No restaurant found with id - " + restaurant_id);
+        logger.error("No restaurant found with id - {}", restaurant_id);
         return null;
       }
 
@@ -129,6 +133,7 @@ public class RestaurantRepo {
 
   public static void createRestaurant(Restaurant resturant) throws SQLException {
 
+    logger.info("createRestaurant() called");
     Connection con = null;
     PreparedStatement st = null;
 
@@ -145,7 +150,7 @@ public class RestaurantRepo {
 
       st.executeUpdate();
 
-      System.out.println("Rows Inserted to Restaurant Successfully");
+      logger.info("Rows Inserted to Restaurant Successfully");
 
     } catch (Exception e) {
       e.printStackTrace();
@@ -156,6 +161,8 @@ public class RestaurantRepo {
   }
 
   public static void deleteRestaurantById(int restaurant_id) throws SQLException {
+
+    logger.info("deleteRestaurantById() called");
     Connection con = null;
     PreparedStatement pst = null;
     try {
@@ -163,9 +170,9 @@ public class RestaurantRepo {
       pst = con.prepareStatement("delete from restaurant where restaurant_id=?");
       pst.setInt(1, restaurant_id);
       pst.executeUpdate();
-      System.out.println("Restaurant with id - " + restaurant_id + " deleted successfully");
+      logger.info("Restaurant with id - {} deleted successfully", restaurant_id);
     } catch (Exception e) {
-      e.printStackTrace();
+      logger.error("Error occurred: {}", e.getMessage());
     } finally {
       pst.close();
       con.close();
@@ -173,6 +180,8 @@ public class RestaurantRepo {
   }
 
   public static void deleteRestaurantByIdAndName(int restaurant_id, String restaurant_name) throws SQLException {
+
+    logger.info("deleteRestaurantByIdAndName() called");
     Connection con = null;
     PreparedStatement pst = null;
     try {
@@ -182,13 +191,12 @@ public class RestaurantRepo {
       pst.setString(2, restaurant_name);
       int count = pst.executeUpdate();
       if( count==0 ){
-        System.out.println("No Records deleted");
+        logger.error("No Records deleted");
       } else {
-        System.out.println("Restaurant with id - " + restaurant_id + " and restaurant name  - " + restaurant_name
-        + " deleted successfully");
+        logger.info("Restaurant with id - {} and restaurant name  - {} deleted successfully", restaurant_id, restaurant_name);
       }
     } catch (Exception e) {
-      e.printStackTrace();
+      logger.error("Error occurred: {}", e.getMessage());
     } finally {
       pst.close();
       con.close();
@@ -197,6 +205,7 @@ public class RestaurantRepo {
 
   public static void updateRestaurantById( int restaurant_id, Restaurant robj ) throws SQLException {
 
+    logger.info("updateRestaurantById() called");
     Connection con = null;
     PreparedStatement pst = null;
 
@@ -211,12 +220,12 @@ public class RestaurantRepo {
 
       int count = pst.executeUpdate();
       if( count==0 ){
-        System.out.println("No Records updated");
+        logger.error("No Records updated");
       } else {
-        System.out.println("Restaurant with id - " + restaurant_id + " updated successfully");
+        logger.info("Restaurant with id - {} updated successfully", restaurant_id);
       }
     } catch (Exception e) {
-      e.printStackTrace();
+      logger.error("Error occurred: {}", e.getMessage());
     } finally {
       pst.close();
       con.close();
@@ -227,6 +236,7 @@ public class RestaurantRepo {
   // update restaurant by type using gst no.
   public static void updateRestaurantGSTNoByType(String restaurant_type, String gst_no ) throws Exception {
 
+    logger.info("updateRestaurantGSTNoByType() called");
     Connection con = null;
     PreparedStatement pst = null;
     try{
@@ -238,13 +248,13 @@ public class RestaurantRepo {
       int count = pst.executeUpdate();
 
       if( count==0 ){
-        logger.info("No records updated");
+        logger.error("No records updated");
       } else {
-        logger.info("Updated "+ count + " restaurants by type - " + restaurant_type + " successfully" );
+        logger.info("Updated {} restaurants by type - {} successfully", count, restaurant_type);
       }
 
     } catch(Exception e){
-      e.printStackTrace();
+      logger.error("Error occurred: {}", e.getMessage());
     } finally {
       pst.close();
       con.close();
